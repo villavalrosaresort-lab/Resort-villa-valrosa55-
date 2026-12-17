@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-valrosa-ivory: #FDF7EC;
+  --color-valrosa-parchment: #F7E5C6;
+  --color-valrosa-sand: #EED2A5;
+  --color-valrosa-espresso: #422607;
+  --color-valrosa-umber: #593914;
+  --color-valrosa-muted: #785D3D;
+  --color-valrosa-gold: #B68022;
+  --color-valrosa-gold-dark: #936414;
+  --color-valrosa-rose: #D63B94;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FDF7EC;
+    color: #422607;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.valrosa-parchment-bg {
+  background: radial-gradient(circle at 50% 35%, #FDF6E7 0%, #F7E4C2 62%, #F0D2A2 100%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}

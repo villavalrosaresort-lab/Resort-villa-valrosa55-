@@ -1,0 +1,6 @@
+{
+  "name": "Villa Valrosa Resort",
+  "description": "Resort, alojamento e restaurante em Zango 2, Luanda. O melhor espaço para relaxar, desfrutar e criar boas memórias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
