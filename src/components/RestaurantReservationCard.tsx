@@ -4,11 +4,14 @@ import {
   buildRestaurantWhatsAppMessage,
   buildWhatsAppUrl,
   syncBookingIntentWithGozo,
+  triggerWhatsAppLink,
 } from '../services/gozoAdapter';
 import { ResortCatalog, RestaurantReservationForm } from '../types/resort';
 
 interface RestaurantReservationCardProps {
   catalog: ResortCatalog;
+  embedded?: boolean;
+  onSuccessClose?: () => void;
 }
 
 function getTodayIso(): string {
@@ -21,6 +24,8 @@ function getTodayIso(): string {
 
 export function RestaurantReservationCard({
   catalog,
+  embedded = false,
+  onSuccessClose,
 }: RestaurantReservationCardProps) {
   const today = useMemo(() => getTodayIso(), []);
   const { restaurant, contact } = catalog;
@@ -104,9 +109,7 @@ export function RestaurantReservationCard({
       },
     });
 
-    requestAnimationFrame(() => {
-      launchLinkRef.current?.click();
-    });
+    triggerWhatsAppLink(whatsappUrl);
   };
 
   const handleCopyMessage = async () => {
@@ -121,20 +124,28 @@ export function RestaurantReservationCard({
   };
 
   return (
-    <div className="bg-white border border-[#3A2309]/12 rounded-xl p-6 sm:p-8 shadow-sm">
-      <div className="flex items-start gap-3 pb-5 mb-6 border-b border-[#3A2309]/10">
-        <div className="w-10 h-10 rounded-lg bg-[#F6ECD9] flex items-center justify-center text-[#B68022] shrink-0">
-          <Utensils className="w-5 h-5" />
+    <div
+      className={
+        embedded
+          ? ''
+          : 'bg-white border border-[#3A2309]/12 rounded-xl p-6 sm:p-8 shadow-sm'
+      }
+    >
+      {!embedded && (
+        <div className="flex items-start gap-3 pb-5 mb-6 border-b border-[#3A2309]/10">
+          <div className="w-10 h-10 rounded-lg bg-[#F6ECD9] flex items-center justify-center text-[#B68022] shrink-0">
+            <Utensils className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="font-serif text-2xl font-semibold text-[#3A2309]">
+              Reservar Mesa no Restaurante
+            </h3>
+            <p className="text-sm text-[#593914] mt-1">
+              Organize a sua refeição ou ocasião especial e envie o pedido directamente pelo WhatsApp.
+            </p>
+          </div>
         </div>
-        <div>
-          <h3 className="font-serif text-2xl font-semibold text-[#3A2309]">
-            Reservar Mesa no Restaurante
-          </h3>
-          <p className="text-sm text-[#593914] mt-1">
-            Organize a sua refeição ou ocasião especial e envie o pedido directamente pelo WhatsApp.
-          </p>
-        </div>
-      </div>
+      )}
 
       {preparedPayload ? (
         <div className="space-y-5">
@@ -185,6 +196,16 @@ export function RestaurantReservationCard({
             >
               Alterar pedido
             </button>
+
+            {onSuccessClose && (
+              <button
+                type="button"
+                onClick={onSuccessClose}
+                className="ml-auto text-sm font-medium text-[#593914] hover:text-[#3A2309] px-2 py-2 cursor-pointer"
+              >
+                Fechar
+              </button>
+            )}
           </div>
         </div>
       ) : (
@@ -250,7 +271,7 @@ export function RestaurantReservationCard({
                 htmlFor="rest-date"
                 className="block text-xs font-semibold text-[#3A2309] mb-1.5"
               >
-                Data pretendida *
+                Data da reserva *
               </label>
               <input
                 id="rest-date"
@@ -273,7 +294,7 @@ export function RestaurantReservationCard({
                 htmlFor="rest-time"
                 className="block text-xs font-semibold text-[#3A2309] mb-1.5"
               >
-                Horário *
+                Horário pretendido *
               </label>
               <select
                 id="rest-time"
@@ -372,7 +393,7 @@ export function RestaurantReservationCard({
               htmlFor="rest-notes"
               className="block text-xs font-semibold text-[#3A2309] mb-1.5"
             >
-              Observações
+              Observações adicionais
             </label>
             <textarea
               id="rest-notes"
@@ -395,7 +416,7 @@ export function RestaurantReservationCard({
               className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[#FDF9F2] bg-[#B68022] hover:bg-[#936414] rounded-md transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A2309]"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Reservar mesa</span>
+              <span>Continuar pelo WhatsApp</span>
             </button>
           </div>
         </form>

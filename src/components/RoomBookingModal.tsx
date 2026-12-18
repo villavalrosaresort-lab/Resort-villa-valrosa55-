@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { BedDouble, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { ResortContactInfo, RoomCategory } from '../types/resort';
 import { RoomReservationFormCard } from './RoomReservationFormCard';
@@ -20,18 +20,25 @@ export function RoomBookingModal({
 }: RoomBookingModalProps) {
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#241504]/65 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1D1004]/72 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="room-booking-modal-title"
@@ -39,30 +46,36 @@ export function RoomBookingModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl bg-[#FDF9F2] border border-[#3A2309]/15 rounded-xl shadow-2xl my-auto animate-fade-up">
-        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-[#3A2309]/10">
-          <div>
-            <p className="text-xs font-medium text-[#B68022]">
-              Alojamento · Villa Valrosa Resort
-            </p>
-            <h2
-              id="room-booking-modal-title"
-              className="font-serif text-2xl font-semibold text-[#3A2309] mt-0.5"
-            >
-              Solicitar Reserva de Quarto
-            </h2>
+      <div className="relative w-full max-w-2xl bg-[#FDF7EC] border border-[#B68022]/35 rounded-xl shadow-2xl my-auto animate-fade-up overflow-hidden">
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-7 py-5 bg-[#F7E5C6]/75 border-b border-[#B68022]/25">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[#422607] text-[#E4B75F] flex items-center justify-center shrink-0 mt-0.5">
+              <BedDouble className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#B68022]">
+                Alojamento · Villa Valrosa Resort
+              </p>
+              <h2
+                id="room-booking-modal-title"
+                className="font-serif text-xl sm:text-2xl font-semibold text-[#422607] mt-0.5"
+              >
+                Reservar Quarto
+              </h2>
+            </div>
           </div>
+
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar formulário de reserva"
-            className="w-10 h-10 rounded-md flex items-center justify-center text-[#593914] hover:bg-[#F6ECD9] hover:text-[#3A2309] transition-colors cursor-pointer"
+            aria-label="Fechar janela de reserva de quarto"
+            className="w-10 h-10 rounded-md flex items-center justify-center text-[#593914] hover:bg-[#422607]/10 hover:text-[#422607] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 max-h-[80vh] overflow-y-auto">
+        <div className="p-5 sm:p-7 max-h-[82vh] overflow-y-auto">
           <RoomReservationFormCard
             rooms={rooms}
             contact={contact}

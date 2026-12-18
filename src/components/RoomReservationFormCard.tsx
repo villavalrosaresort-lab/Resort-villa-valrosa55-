@@ -4,6 +4,7 @@ import {
   buildRoomWhatsAppMessage,
   buildWhatsAppUrl,
   syncBookingIntentWithGozo,
+  triggerWhatsAppLink,
 } from '../services/gozoAdapter';
 import { ResortContactInfo, RoomCategory, RoomReservationForm } from '../types/resort';
 
@@ -128,10 +129,7 @@ export function RoomReservationFormCard({
       },
     });
 
-    // Dispara abertura segura via elemento <a> nativo após render
-    requestAnimationFrame(() => {
-      launchLinkRef.current?.click();
-    });
+    triggerWhatsAppLink(whatsappUrl);
   };
 
   const handleCopyMessage = async () => {
@@ -329,7 +327,7 @@ export function RoomReservationFormCard({
             htmlFor="room-checkin"
             className="block text-xs font-semibold text-[#3A2309] mb-1.5"
           >
-            Data de entrada *
+            Data de check-in (entrada) *
           </label>
           <input
             id="room-checkin"
@@ -350,7 +348,7 @@ export function RoomReservationFormCard({
             htmlFor="room-checkout"
             className="block text-xs font-semibold text-[#3A2309] mb-1.5"
           >
-            Data de saída *
+            Data de check-out (saída) *
           </label>
           <input
             id="room-checkout"
@@ -372,7 +370,7 @@ export function RoomReservationFormCard({
           htmlFor="room-notes"
           className="block text-xs font-semibold text-[#3A2309] mb-1.5"
         >
-          Observações
+          Observações adicionais
         </label>
         <textarea
           id="room-notes"

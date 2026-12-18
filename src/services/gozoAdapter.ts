@@ -134,6 +134,21 @@ export function buildWhatsAppUrl(phoneE164: string, message: string): string {
 }
 
 /**
+ * Abre o link do WhatsApp de forma síncrona dentro da interacção do utilizador
+ * usando um elemento <a> nativo (evita bloqueios de popup e window.open).
+ */
+export function triggerWhatsAppLink(url: string): void {
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  anchor.style.display = 'none';
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+}
+
+/**
  * Regista de forma não bloqueante a intenção de reserva quando a integração
  * externa Gozo estiver configurada, preservando o encaminhamento imediato para o WhatsApp.
  */

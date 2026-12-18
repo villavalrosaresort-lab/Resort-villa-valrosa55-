@@ -4,7 +4,9 @@ export type RouteKey =
   | 'quartos'
   | 'restaurante'
   | 'galeria'
-  | 'contactos';
+  | 'contactos'
+  | 'reservar-quarto'
+  | 'reservar-mesa';
 
 export interface ResortContactInfo {
   name: string;

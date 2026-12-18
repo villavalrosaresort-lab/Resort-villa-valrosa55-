@@ -6,6 +6,7 @@ import { RestaurantReservationCard } from '../components/RestaurantReservationCa
 
 interface RestaurantPageProps {
   catalog: ResortCatalog;
+  onOpenTableBooking?: () => void;
 }
 
 type CategoryFilter = 'Todos' | MenuCategory;
@@ -18,7 +19,10 @@ const MENU_CATEGORIES: CategoryFilter[] = [
   'Bebidas & Cocktails',
 ];
 
-export function RestaurantPage({ catalog }: RestaurantPageProps) {
+export function RestaurantPage({
+  catalog,
+  onOpenTableBooking,
+}: RestaurantPageProps) {
   const { restaurant, schedules, contact } = catalog;
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('Todos');
   const bookingRef = useRef<HTMLDivElement | null>(null);
@@ -65,10 +69,16 @@ export function RestaurantPage({ catalog }: RestaurantPageProps) {
                 </span>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={scrollToBooking}
+                  onClick={() => {
+                    if (onOpenTableBooking) {
+                      onOpenTableBooking();
+                    } else {
+                      scrollToBooking();
+                    }
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#B68022] hover:bg-[#936414] text-[#FDF7EC] rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Utensils className="w-4 h-4" />

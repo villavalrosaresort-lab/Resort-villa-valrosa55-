@@ -6,12 +6,14 @@ interface FooterProps {
   contact: ResortContactInfo;
   onNavigate: (route: RouteKey) => void;
   onOpenRoomBooking: () => void;
+  onOpenTableBooking: () => void;
 }
 
 export function Footer({
   contact,
   onNavigate,
   onOpenRoomBooking,
+  onOpenTableBooking,
 }: FooterProps) {
   const year = new Date().getFullYear();
 
@@ -62,6 +64,8 @@ export function Footer({
                   { key: 'sobre', label: 'Sobre o Resort' },
                   { key: 'quartos', label: 'Quartos e Acomodações' },
                   { key: 'restaurante', label: 'Restaurante & Ementa' },
+                  { key: 'reservar-quarto', label: 'Reservar Quarto' },
+                  { key: 'reservar-mesa', label: 'Reservar Mesa' },
                   { key: 'galeria', label: 'Galeria de Espaços' },
                   { key: 'contactos', label: 'Localização & Contactos' },
                 ] as { key: RouteKey; label: string }[]
@@ -71,7 +75,13 @@ export function Footer({
                     href={`#/${item.key}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate(item.key);
+                      if (item.key === 'reservar-quarto') {
+                        onOpenRoomBooking();
+                      } else if (item.key === 'reservar-mesa') {
+                        onOpenTableBooking();
+                      } else {
+                        onNavigate(item.key);
+                      }
                     }}
                     className="hover:text-[#FDF9F2] transition-colors"
                   >
@@ -101,7 +111,14 @@ export function Footer({
                 onClick={onOpenRoomBooking}
                 className="px-4 py-2 text-xs font-medium bg-[#B68022] hover:bg-[#936414] text-[#FDF9F2] rounded-md transition-colors cursor-pointer whitespace-nowrap"
               >
-                Solicitar reserva de quarto
+                Reservar quarto
+              </button>
+              <button
+                type="button"
+                onClick={onOpenTableBooking}
+                className="px-4 py-2 text-xs font-medium bg-[#FDF9F2]/12 hover:bg-[#FDF9F2]/20 text-[#FDF9F2] border border-[#E4B75F]/40 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Reservar mesa
               </button>
               <a
                 href={contact.googleMapsShareUrl}

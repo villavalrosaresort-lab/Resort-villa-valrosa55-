@@ -20,6 +20,7 @@ interface HomePageProps {
   catalog: ResortCatalog;
   onNavigate: (route: RouteKey) => void;
   onOpenRoomBooking: (roomId?: string) => void;
+  onOpenTableBooking: () => void;
   onOpenGalleryImage: (galleryId: string) => void;
 }
 
@@ -27,6 +28,7 @@ export function HomePage({
   catalog,
   onNavigate,
   onOpenRoomBooking,
+  onOpenTableBooking,
   onOpenGalleryImage,
 }: HomePageProps) {
   const { contact, highlights, rooms, restaurant, gallery, testimonials } = catalog;
@@ -129,7 +131,7 @@ export function HomePage({
 
             <button
               type="button"
-              onClick={() => onNavigate('restaurante')}
+              onClick={onOpenTableBooking}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#FDF7EC]/12 hover:bg-[#FDF7EC]/22 text-[#FDF7EC] border border-[#E4B75F]/55 rounded-md backdrop-blur-xs transition-colors cursor-pointer whitespace-nowrap"
             >
               <Utensils className="w-4 h-4 text-[#E4B75F]" />
@@ -423,11 +425,18 @@ export function HomePage({
               <div className="pt-2 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => onNavigate('restaurante')}
+                  onClick={onOpenTableBooking}
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium bg-[#B68022] hover:bg-[#936414] text-[#FDF9F2] rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>Explorar menu e reservar mesa</span>
+                  <span>Reservar mesa</span>
                   <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('restaurante')}
+                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium border border-[#FDF9F2]/30 hover:bg-[#FDF9F2]/10 text-[#FDF9F2] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Ver ementa</span>
                 </button>
               </div>
             </div>

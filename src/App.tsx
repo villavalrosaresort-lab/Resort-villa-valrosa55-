@@ -4,11 +4,13 @@ import { Footer } from './components/Footer';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { Header } from './components/Header';
 import { RoomBookingModal } from './components/RoomBookingModal';
+import { TableBookingModal } from './components/TableBookingModal';
 import { RESORT_CONFIG } from './config/resortData';
 import { AboutPage } from './pages/AboutPage';
 import { ContactsPage } from './pages/ContactsPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
+import { ReservationsPage } from './pages/ReservationsPage';
 import { RestaurantPage } from './pages/RestaurantPage';
 import { RoomsPage } from './pages/RoomsPage';
 import { fetchResortCatalog } from './services/gozoAdapter';
@@ -21,6 +23,8 @@ const VALID_ROUTES: RouteKey[] = [
   'restaurante',
   'galeria',
   'contactos',
+  'reservar-quarto',
+  'reservar-mesa',
 ];
 
 function parseRouteFromHash(): RouteKey {
@@ -37,6 +41,7 @@ export default function App() {
     parseRouteFromHash()
   );
   const [roomModalOpen, setRoomModalOpen] = useState(false);
+  const [tableModalOpen, setTableModalOpen] = useState(false);
   const [preselectedRoomId, setPreselectedRoomId] = useState<
     string | undefined
   >(undefined);
@@ -69,7 +74,13 @@ export default function App() {
 
   const handleOpenRoomBooking = (roomId?: string) => {
     setPreselectedRoomId(roomId);
+    setTableModalOpen(false);
     setRoomModalOpen(true);
+  };
+
+  const handleOpenTableBooking = () => {
+    setRoomModalOpen(false);
+    setTableModalOpen(true);
   };
 
   const handleOpenGalleryImage = (galleryId: string) => {
@@ -80,7 +91,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDF9F2] text-[#3A2309]">
+    <div className="min-h-screen flex flex-col bg-[#FDF7EC] text-[#422607]">
       <Header
         currentRoute={currentRoute}
         onNavigate={handleNavigate}
@@ -93,6 +104,7 @@ export default function App() {
             catalog={catalog}
             onNavigate={handleNavigate}
             onOpenRoomBooking={handleOpenRoomBooking}
+            onOpenTableBooking={handleOpenTableBooking}
             onOpenGalleryImage={handleOpenGalleryImage}
           />
         )}
@@ -113,7 +125,10 @@ export default function App() {
         )}
 
         {currentRoute === 'restaurante' && (
-          <RestaurantPage catalog={catalog} />
+          <RestaurantPage
+            catalog={catalog}
+            onOpenTableBooking={handleOpenTableBooking}
+          />
         )}
 
         {currentRoute === 'galeria' && (
@@ -129,12 +144,26 @@ export default function App() {
             onOpenRoomBooking={() => handleOpenRoomBooking()}
           />
         )}
+
+        {(currentRoute === 'reservar-quarto' ||
+          currentRoute === 'reservar-mesa') && (
+          <ReservationsPage
+            catalog={catalog}
+            activeTab={currentRoute === 'reservar-mesa' ? 'mesa' : 'quarto'}
+            preselectedRoomId={preselectedRoomId}
+            onSwitchTab={(tab) =>
+              handleNavigate(tab === 'mesa' ? 'reservar-mesa' : 'reservar-quarto')
+            }
+            onNavigate={handleNavigate}
+          />
+        )}
       </main>
 
       <Footer
         contact={catalog.contact}
         onNavigate={handleNavigate}
         onOpenRoomBooking={() => handleOpenRoomBooking()}
+        onOpenTableBooking={handleOpenTableBooking}
       />
 
       <FloatingWhatsApp contact={catalog.contact} />
@@ -145,6 +174,12 @@ export default function App() {
         rooms={catalog.rooms}
         contact={catalog.contact}
         preselectedRoomId={preselectedRoomId}
+      />
+
+      <TableBookingModal
+        isOpen={tableModalOpen}
+        onClose={() => setTableModalOpen(false)}
+        catalog={catalog}
       />
 
       <GalleryLightbox
